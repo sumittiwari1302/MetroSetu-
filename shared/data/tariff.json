@@ -1,0 +1,11 @@
+{
+  "baseFareInr": 30,
+  "baseDistanceKm": 1.5,
+  "perKmRateInr": 20,
+  "nightSurchargeRate": 0.25,
+  "nightWindow": "00:00–05:00",
+  "luggageFeePerItemInr": 3,
+  "effectiveFrom": "2026-09-01",
+  "source": "Pune Regional Transport Authority (RTA) Auto-Rickshaw Tariff",
+  "disclaimer": "This is an estimate based on official Pune RTA tariff rules. Actual metered fare may vary due to waiting time or route conditions."
+}
