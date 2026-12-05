@@ -7,6 +7,7 @@ import type {
   ComplaintLanguage,
 } from '@shared/types';
 import { createComplaintDraft } from '@/api/complaints';
+import { enqueue, isNetworkFailure } from '@/lib/offlineQueue';
 import {
   AlertBanner,
   Badge,
@@ -71,11 +72,33 @@ export function ComplaintDraftPanel({
       };
 
       try {
+        if (typeof navigator !== 'undefined' && !navigator.onLine) {
+          await enqueue(
+            'complaint_draft',
+            payload,
+            `${targetCategory === 'auto_fare' ? 'RTO' : 'PMPML'} complaint (${targetLanguage.toUpperCase()})`
+          );
+          setErrorMessage(
+            'Saved for when online. Your complaint draft request was queued for retry.'
+          );
+          return;
+        }
         const response = await createComplaintDraft(payload, signal);
         setDraftText(response.fullText);
         setAuthority(response.authority);
       } catch (error) {
         if (error instanceof DOMException && error.name === 'AbortError') {
+          return;
+        }
+        if (isNetworkFailure(error)) {
+          await enqueue(
+            'complaint_draft',
+            payload,
+            `${targetCategory === 'auto_fare' ? 'RTO' : 'PMPML'} complaint (${targetLanguage.toUpperCase()})`
+          );
+          setErrorMessage(
+            'Saved for when online. Your complaint draft request was queued for retry.'
+          );
           return;
         }
         setErrorMessage(
