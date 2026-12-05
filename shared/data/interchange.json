@@ -1,0 +1,267 @@
+{
+  "id": "district-court",
+  "stationId": "pmr-23",
+  "stationCode": "PMR-23",
+  "stationNames": {
+    "en": "District Court, Pune (Civil Court)",
+    "mr": "जिल्हा न्यायालय, पुणे (सिव्हिल कोर्ट)",
+    "hi": "जिला न्यायालय, पुणे (सिविल कोर्ट)"
+  },
+  "fromLine": "pink",
+  "toLines": ["purple", "aqua"],
+  "estimatedTotalWalkMinutes": 8,
+  "bridgeDistanceMeters": 150,
+  "requiresPaidAreaExit": true,
+  "requiresSecurityReentry": true,
+  "isLiveTelemetry": false,
+  "ticketing": {
+    "separateTicketRequired": true,
+    "paidAreaContinuous": false,
+    "qrRule": {
+      "en": "Single-journey QR tickets are NOT valid across Pink Line (Line 3) and Maha Metro (Purple/Aqua Lines). Buy a separate Maha Metro QR ticket or token after crossing the footover bridge.",
+      "mr": "पिंक लाईन (मार्ग ३) आणि महा मेट्रो (पर्पल/अ‍ॅक्वा मार्ग) दरम्यान एकाच प्रवासाचे QR तिकीट वैध नाही. पादचारी पूल ओलांडल्यानंतर स्वतंत्र महा मेट्रो QR तिकीट किंवा टोकन घ्या.",
+      "hi": "पिंक लाइन (लाइन 3) और महा मेट्रो (पर्पल/एक्वा लाइन) के बीच सिंगल-जर्नी QR टिकट मान्य नहीं है। फ़ुटओवर ब्रिज पार करने के बाद अलग महा मेट्रो QR टिकट या टोकन लें।"
+    },
+    "ncmcRule": {
+      "en": "If using a National Common Mobility Card (NCMC), tap out at the Pink Line AFC gate first, then tap in separately at the Maha Metro AFC gate; separate operator fares apply.",
+      "mr": "नॅशनल कॉमन मोबिलिटी कार्ड (NCMC) वापरत असल्यास, प्रथम पिंक लाईन AFC गेटवर टॅप-आउट करा आणि नंतर महा मेट्रो AFC गेटवर स्वतंत्रपणे टॅप-इन करा; दोन्ही सेवांचे स्वतंत्र भाडे आकारले जाते.",
+      "hi": "यदि आप नेशनल कॉमन मोबिलिटी कार्ड (NCMC) का उपयोग कर रहे हैं, तो पहले पिंक लाइन के AFC गेट पर टैप-आउट करें, फिर महा मेट्रो के AFC गेट पर अलग से टैप-इन करें; दोनों का किराया अलग लागू होता है।"
+    }
+  },
+  "connectingLines": [
+    {
+      "line": "purple",
+      "lineNumber": 1,
+      "name": {
+        "en": "Purple Line (Line 1)",
+        "mr": "पर्पल लाईन (मार्ग १)",
+        "hi": "पर्पल लाइन (लाइन 1)"
+      },
+      "corridor": {
+        "en": "PCMC – Swargate",
+        "mr": "पीसीएमसी – स्वारगेट",
+        "hi": "पीसीएमसी – स्वारगेट"
+      },
+      "operator": "Maha Metro",
+      "stationLevel": "underground",
+      "platformDetailsStatus": "unverified",
+      "guidance": {
+        "en": "Follow Maha Metro concourse signs toward Purple Line (PCMC–Swargate) underground platforms. Specific platform numbers and directional turns are not pre-verified; check overhead boards at the concourse.",
+        "mr": "पर्पल लाईन (पीसीएमसी–स्वारगेट) भूमिगत फलाटांकडे जाणाऱ्या महा मेट्रो मार्गदर्शक फलकांचे अनुसरण करा. नेमके फलाट क्रमांक व वळणे पूर्व-सत्यापित नाहीत; कॉन्कोर्सवरील फलक पहा.",
+        "hi": "पर्पल लाइन (पीसीएमसी–स्वारगेट) के भूमिगत प्लेटफ़ॉर्म की ओर महा मेट्रो के संकेतों का पालन करें। विशिष्ट प्लेटफ़ॉर्म नंबर और मोड़ पूर्व-सत्यापित नहीं हैं; कॉनकोर्स बोर्ड देखें।"
+      }
+    },
+    {
+      "line": "aqua",
+      "lineNumber": 2,
+      "name": {
+        "en": "Aqua Line (Line 2)",
+        "mr": "अ‍ॅक्वा लाईन (मार्ग २)",
+        "hi": "एक्वा लाइन (लाइन 2)"
+      },
+      "corridor": {
+        "en": "Vanaz – Ramwadi",
+        "mr": "वनाझ – रामवाडी",
+        "hi": "वनाज़ – रामवाडी"
+      },
+      "operator": "Maha Metro",
+      "stationLevel": "elevated",
+      "platformDetailsStatus": "unverified",
+      "guidance": {
+        "en": "Follow Maha Metro concourse signs toward Aqua Line (Vanaz–Ramwadi) elevated platforms. Specific platform numbers and directional turns are not pre-verified; check overhead boards at the concourse.",
+        "mr": "अ‍ॅक्वा लाईन (वनाझ–रामवाडी) उन्नत फलाटांकडे जाणाऱ्या महा मेट्रो मार्गदर्शक फलकांचे अनुसरण करा. नेमके फलाट क्रमांक व वळणे पूर्व-सत्यापित नाहीत; कॉन्कोर्सवरील फलक पहा.",
+        "hi": "एक्वा लाइन (वनाज़–रामवाडी) के एलिवेटेड प्लेटफ़ॉर्म की ओर महा मेट्रो के संकेतों का पालन करें। विशिष्ट प्लेटफ़ॉर्म नंबर और मोड़ पूर्व-सत्यापित नहीं हैं; कॉनकोर्स बोर्ड देखें।"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "order": 1,
+      "id": "dc-step-1-paid-exit",
+      "type": "paid_area_exit",
+      "title": {
+        "en": "Exit Pink Line Paid Area",
+        "mr": "पिंक लाईन पेड एरियातून बाहेर पडा",
+        "hi": "पिंक लाइन पेड एरिया से बाहर निकलें"
+      },
+      "instruction": {
+        "en": "Alight at District Court (PMR-23) and tap out through the Pink Line AFC exit gates. There is no inside-gate paid transfer between Pink Line (Line 3) and Maha Metro.",
+        "mr": "जिल्हा न्यायालय (PMR-23) स्थानकावर उतरा आणि पिंक लाईनच्या AFC बाहेर पडण्याच्या गेटवरून टॅप-आउट करा. पिंक लाईन आणि महा मेट्रो दरम्यान पेड एरियातून थेट अदलाबदल नाही.",
+        "hi": "जिला न्यायालय (PMR-23) पर उतरें और पिंक लाइन के AFC निकास गेट से टैप-आउट करें। पिंक लाइन और महा मेट्रो के बीच गेट के अंदर से सीधा पेड ट्रांसफ़र नहीं है।"
+      },
+      "applicableLines": ["purple", "aqua"],
+      "estimatedMinutes": 2,
+      "landmark": {
+        "en": "Pink Line (Line 3) Concourse AFC Exit Gates",
+        "mr": "पिंक लाईन (मार्ग ३) कॉन्कोर्स AFC निर्गमन गेट",
+        "hi": "पिंक लाइन (लाइन 3) कॉनकोर्स AFC निकास गेट"
+      },
+      "verificationStatus": "verified",
+      "accessibility": {
+        "status": "unverified",
+        "note": {
+          "en": "Unverified: Exact gate numbers, lift IDs, and escalator placement from the Pink Line platform to the interchange exit are not pre-verified. Follow on-site accessibility signage or ask station staff.",
+          "mr": "असत्यापित: पिंक लाईन फलाटावरून बाहेर पडण्यासाठी नेमके गेट क्रमांक, लिफ्ट आयडी आणि एस्केलेटरची जागा पूर्व-सत्यापित नाही. स्थानकावरील चिन्हे पहा किंवा कर्मचाऱ्यांची मदत घ्या.",
+          "hi": "असत्यापित: पिंक लाइन प्लेटफ़ॉर्म से निकास तक सटीक गेट नंबर, लिफ़्ट आईडी और एस्केलेटर स्थान पूर्व-सत्यापित नहीं हैं। स्टेशन पर लगे संकेत देखें या स्टाफ़ से पूछें।"
+        }
+      }
+    },
+    {
+      "order": 2,
+      "id": "dc-step-2-footover-bridge",
+      "type": "footover_bridge",
+      "title": {
+        "en": "Walk ~150m Pedestrian Footover Bridge",
+        "mr": "अंदाजे १५० मी. पादचारी पुलावरून चाला",
+        "hi": "लगभग 150 मी. फ़ुटओवर ब्रिज पार करें"
+      },
+      "instruction": {
+        "en": "Follow overhead interchange signage onto the ~150m pedestrian footover bridge linking the Pink Line (Line 3) station to the Maha Metro District Court (Civil Court) hub.",
+        "mr": "पिंक लाईन (मार्ग ३) स्थानकाला महा मेट्रो जिल्हा न्यायालय केंद्राशी जोडणाऱ्या अंदाजे १५० मीटर पादचारी पुलाकडे जाणाऱ्या दिशादर्शक फलकांचे अनुसरण करा.",
+        "hi": "पिंक लाइन (लाइन 3) स्टेशन को महा मेट्रो जिला न्यायालय हब से जोड़ने वाले लगभग 150 मीटर पैदल फ़ुटओवर ब्रिज की ओर लगे संकेतों का पालन करें।"
+      },
+      "applicableLines": ["purple", "aqua"],
+      "estimatedMinutes": 3,
+      "approxDistanceMeters": 150,
+      "landmark": {
+        "en": "~150m Interchange Pedestrian Footover Bridge",
+        "mr": "अंदाजे १५० मी. अदलाबदल पादचारी पूल",
+        "hi": "लगभग 150 मी. इंटरचेंज पैदल फ़ुटओवर ब्रिज"
+      },
+      "verificationStatus": "verified",
+      "accessibility": {
+        "status": "unverified",
+        "note": {
+          "en": "Unverified: Bridge lift availability, ramp gradients, and weather-cover details along the ~150m walkway are unverified. Senior citizens and wheelchair users should allow extra time.",
+          "mr": "असत्यापित: अंदाजे १५० मीटर पुलावरील लिफ्टची उपलब्धता, रॅम्पचा उतार आणि छताची माहिती असत्यापित आहे. ज्येष्ठ नागरिक आणि व्हीलचेअर प्रवाशांनी अतिरिक्त वेळ ठेवावा.",
+          "hi": "असत्यापित: लगभग 150 मीटर पुल पर लिफ़्ट की उपलब्धता, रैंप ढलान और शेड का विवरण असत्यापित है। वरिष्ठ नागरिक और व्हीलचेयर यात्री अतिरिक्त समय रखें।"
+        }
+      }
+    },
+    {
+      "order": 3,
+      "id": "dc-step-3-security-reentry",
+      "type": "security_reentry",
+      "title": {
+        "en": "Complete Maha Metro Security Re-entry",
+        "mr": "महा मेट्रो सुरक्षा तपासणी पूर्ण करा",
+        "hi": "महा मेट्रो सुरक्षा जांच पुनः पूरी करें"
+      },
+      "instruction": {
+        "en": "Upon reaching the Maha Metro District Court entrance, pass through baggage X-ray scanning and security screening again before entering the Maha Metro concourse.",
+        "mr": "महा मेट्रो जिल्हा न्यायालय प्रवेशद्वारावर पोहोचल्यावर कॉन्कोर्समध्ये जाण्यापूर्वी बॅगेज X-ray आणि सुरक्षा तपासणी पुन्हा पूर्ण करा.",
+        "hi": "महा मेट्रो जिला न्यायालय प्रवेश पर पहुँचने के बाद कॉनकोर्स में प्रवेश से पहले बैगेज X-ray और सुरक्षा जांच फिर से पूरी करें।"
+      },
+      "applicableLines": ["purple", "aqua"],
+      "estimatedMinutes": 2,
+      "landmark": {
+        "en": "Maha Metro Security Screening Checkpoint",
+        "mr": "महा मेट्रो सुरक्षा तपासणी केंद्र",
+        "hi": "महा मेट्रो सुरक्षा जांच बिंदु"
+      },
+      "verificationStatus": "verified",
+      "accessibility": {
+        "status": "unverified",
+        "note": {
+          "en": "Unverified: Exact entry gate number and dedicated priority/wheelchair screening lane signage at the Maha Metro entrance are not pre-verified; request staff assistance on-site if needed.",
+          "mr": "असत्यापित: महा मेट्रो प्रवेशद्वाराचा नेमका गेट क्रमांक व प्राधान्य/व्हीलचेअर तपासणी रांगेची माहिती पूर्व-सत्यापित नाही; गरजेनुसार कर्मचाऱ्यांची मदत घ्या.",
+          "hi": "असत्यापित: महा मेट्रो प्रवेश पर सटीक गेट नंबर और प्राथमिकता/व्हीलचेयर जांच लेन पूर्व-सत्यापित नहीं हैं; आवश्यकता होने पर स्टाफ़ से सहायता लें।"
+        }
+      }
+    },
+    {
+      "order": 4,
+      "id": "dc-step-4-ticketing",
+      "type": "ticketing",
+      "title": {
+        "en": "Get Maha Metro Ticket or Tap NCMC Card",
+        "mr": "महा मेट्रो तिकीट घ्या किंवा NCMC कार्ड टॅप करा",
+        "hi": "महा मेट्रो टिकट लें या NCMC कार्ड टैप करें"
+      },
+      "instruction": {
+        "en": "Pink Line QR tickets do not open Maha Metro gates. Purchase a fresh Maha Metro QR ticket/token at the counter or app, or tap your NCMC card at the Maha Metro entry AFC gate.",
+        "mr": "पिंक लाईनचे QR तिकीट महा मेट्रो गेटवर चालत नाही. काउंटर किंवा अ‍ॅपवरून नवीन महा मेट्रो QR तिकीट/टोकन घ्या, किंवा प्रवेशद्वारावरील AFC गेटवर तुमचे NCMC कार्ड टॅप करा.",
+        "hi": "पिंक लाइन का QR टिकट महा मेट्रो गेट पर नहीं चलता। काउंटर या ऐप से नया महा मेट्रो QR टिकट/टोकन खरीदें, या प्रवेश AFC गेट पर अपना NCMC कार्ड टैप करें।"
+      },
+      "applicableLines": ["purple", "aqua"],
+      "estimatedMinutes": 1,
+      "landmark": {
+        "en": "Maha Metro Ticket Counters & AFC Entry Gates",
+        "mr": "महा मेट्रो तिकीट खिडकी व AFC प्रवेश गेट",
+        "hi": "महा मेट्रो टिकट काउंटर और AFC प्रवेश गेट"
+      },
+      "verificationStatus": "verified",
+      "accessibility": {
+        "status": "unverified",
+        "note": {
+          "en": "Unverified: Exact location of lowered accessible ticket counters and wide AFC flap gates is not pre-verified; check near the main Maha Metro AFC bank.",
+          "mr": "असत्यापित: कमी उंचीच्या सुलभ तिकीट खिडकीची आणि रुंद AFC गेटची नेमकी जागा पूर्व-सत्यापित नाही; मुख्य महा मेट्रो AFC गेटजवळ पहा.",
+          "hi": "असत्यापित: कम ऊँचाई वाले सुगम टिकट काउंटर और चौड़े AFC गेट का सटीक स्थान पूर्व-सत्यापित नहीं है; मुख्य महा मेट्रो AFC गेट के पास देखें।"
+        }
+      }
+    },
+    {
+      "order": 5,
+      "id": "dc-step-5-platform-connectivity",
+      "type": "platform_connectivity",
+      "title": {
+        "en": "Board Purple (Line 1) or Aqua (Line 2) Platform",
+        "mr": "पर्पल (मार्ग १) किंवा अ‍ॅक्वा (मार्ग २) फलाटावर जा",
+        "hi": "पर्पल (लाइन 1) या एक्वा (लाइन 2) प्लेटफ़ॉर्म पर जाएं"
+      },
+      "instruction": {
+        "en": "Inside the Maha Metro concourse, follow signage to Purple Line (PCMC–Swargate, underground level) or Aqua Line (Vanaz–Ramwadi, elevated level) based on your destination.",
+        "mr": "महा मेट्रो कॉन्कोर्समधून तुमच्या गंतव्यानुसार पर्पल लाईन (पीसीएमसी–स्वारगेट, भूमिगत स्तर) किंवा अ‍ॅक्वा लाईन (वनाझ–रामवाडी, उन्नत स्तर) फलाटांच्या फलकांचे अनुसरण करा.",
+        "hi": "महा मेट्रो कॉनकोर्स के अंदर अपने गंतव्य के अनुसार पर्पल लाइन (पीसीएमसी–स्वारगेट, भूमिगत स्तर) या एक्वा लाइन (वनाज़–रामवाडी, एलिवेटेड स्तर) प्लेटफ़ॉर्म के संकेतों का पालन करें।"
+      },
+      "applicableLines": ["purple", "aqua"],
+      "landmark": {
+        "en": "Maha Metro Purple (Underground) & Aqua (Elevated) Concourse",
+        "mr": "महा मेट्रो पर्पल (भूमिगत) व अ‍ॅक्वा (उन्नत) कॉन्कोर्स",
+        "hi": "महा मेट्रो पर्पल (भूमिगत) व एक्वा (एलिवेटेड) कॉनकोर्स"
+      },
+      "verificationStatus": "verified",
+      "accessibility": {
+        "status": "unverified",
+        "note": {
+          "en": "Unverified: Specific lift IDs, escalator banks, and platform numbers for Purple (underground) and Aqua (elevated) levels are not pre-verified. Verify directional boards and operational lifts on-site.",
+          "mr": "असत्यापित: पर्पल (भूमिगत) आणि अ‍ॅक्वा (उन्नत) स्तरांसाठी नेमके लिफ्ट आयडी, एस्केलेटर व फलाट क्रमांक पूर्व-सत्यापित नाहीत. स्थानकावरील फलक व लिफ्टची स्थिती तपासा.",
+          "hi": "असत्यापित: पर्पल (भूमिगत) और एक्वा (एलिवेटेड) स्तरों के लिए सटीक लिफ़्ट आईडी, एस्केलेटर और प्लेटफ़ॉर्म नंबर पूर्व-सत्यापित नहीं हैं। स्टेशन पर बोर्ड व लिफ़्ट की स्थिति देखें।"
+        }
+      }
+    }
+  ],
+  "accessibilitySummary": [
+    {
+      "id": "acc-reentry-buffer",
+      "status": "verified",
+      "description": {
+        "en": "Transfer requires exiting Pink Line paid area, walking ~150m across a pedestrian footover bridge, and passing security screening again; allow at least 8–10 minutes for seniors or mobility-aid users.",
+        "mr": "अदलाबदलीसाठी पिंक लाईन पेड एरियातून बाहेर पडून अंदाजे १५० मी. पादचारी पुलावरून चालणे आणि पुन्हा सुरक्षा तपासणी आवश्यक आहे; ज्येष्ठ नागरिकांनी किमान ८–१० मिनिटे राखीव ठेवावीत.",
+        "hi": "इंटरचेंज के लिए पिंक लाइन पेड एरिया से निकलकर लगभग 150 मी. फ़ुटओवर ब्रिज पार करना और दोबारा सुरक्षा जांच ज़रूरी है; वरिष्ठ नागरिक व सहायता-उपकरण उपयोगकर्ता कम से कम 8–10 मिनट रखें।"
+      }
+    },
+    {
+      "id": "acc-lifts-gates-unverified",
+      "status": "unverified",
+      "description": {
+        "en": "Specific gate numbers, lift IDs, elevator operational status, and directional turn-by-turn paths between Line 3 and Maha Metro are currently unverified in this dataset.",
+        "mr": "मार्ग ३ आणि महा मेट्रो दरम्यान नेमके गेट क्रमांक, लिफ्ट आयडी, लिफ्टची कार्यस्थिती आणि वळणांचे तपशील या डेटासेटमध्ये सध्या असत्यापित आहेत.",
+        "hi": "लाइन 3 और महा मेट्रो के बीच सटीक गेट नंबर, लिफ़्ट आईडी, लिफ़्ट की कार्यशील स्थिति और मोड़-दर-मोड़ निर्देश इस डेटासेट में अभी असत्यापित हैं।"
+      }
+    }
+  ],
+  "unverifiedItems": [
+    "Exact Pink Line and Maha Metro entry/exit gate numbers",
+    "Specific lift IDs, elevator operational status, and wide AFC gate positions",
+    "Specific directional turns and ramp/cover specs along the ~150m footover bridge",
+    "Exact Purple Line (underground) and Aqua Line (elevated) platform numbers"
+  ],
+  "disclaimer": {
+    "en": "Static verified interchange guide. Always follow live on-site Maha Metro and Pune Metro Line 3 signage; unverified gate and lift specifics are explicitly marked rather than estimated.",
+    "mr": "स्थिर सत्यापित अदलाबदल मार्गदर्शक. नेहमी स्थानकावरील प्रत्यक्ष महा मेट्रो आणि पुणे मेट्रो मार्ग ३ फलकांचे अनुसरण करा; असत्यापित गेट व लिफ्ट तपशील स्पष्टपणे नमूद केले आहेत.",
+    "hi": "स्थिर सत्यापित इंटरचेंज गाइड। हमेशा स्टेशन पर लगे महा मेट्रो और पुणे मेट्रो लाइन 3 के संकेतों का पालन करें; असत्यापित गेट व लिफ़्ट विवरण स्पष्ट रूप से चिह्नित किए गए हैं।"
+  },
+  "lastVerifiedAt": "2026-12-05T00:00:00+05:30",
+  "source": "Pune Metro Line 3 & Maha Metro District Court (Civil Court) interchange operational brief"
+}

@@ -1,0 +1,110 @@
+[
+  {
+    "id": "pmpml-41",
+    "routeNumber": "41",
+    "metroStation": "TCS Maan Metro Station",
+    "origin": "TCS Maan Metro Station",
+    "destination": "Hinjawadi Phase 3 (Megapolis)",
+    "viaStops": [
+      "TCS Maan",
+      "Wipro Circle",
+      "Infosys Phase 2",
+      "Hinjawadi Phase 2",
+      "Megapolis Circle"
+    ],
+    "boardingPoint": "Unavailable (exact bay not verified)",
+    "fareNote": "Standard PMPML feeder tariff; verify fare at boarding",
+    "liveEtaStatus": "unavailable",
+    "dataType": "verified_static"
+  },
+  {
+    "id": "pmpml-52",
+    "routeNumber": "52",
+    "metroStation": "Wakad Chowk Metro Station",
+    "origin": "Wakad Chowk Metro Station",
+    "destination": "Chinchwad Gaon",
+    "viaStops": [
+      "Wakad Chowk",
+      "Dange Chowk",
+      "Thergaon Phata",
+      "Chapekar Chowk",
+      "Chinchwad Gaon"
+    ],
+    "boardingPoint": "Unavailable (exact bay not verified)",
+    "fareNote": "Standard PMPML feeder tariff; verify fare at boarding",
+    "liveEtaStatus": "unavailable",
+    "dataType": "verified_static"
+  },
+  {
+    "id": "pmpml-53",
+    "routeNumber": "53",
+    "metroStation": "Wakad Chowk Metro Station",
+    "origin": "Wakad Chowk Metro Station",
+    "destination": "Pimple Gurav (via Kokane Chowk)",
+    "viaStops": [
+      "Wakad Chowk",
+      "Kaspate Wasti",
+      "Kokane Chowk",
+      "Pimple Saudagar",
+      "Pimple Gurav"
+    ],
+    "boardingPoint": "Unavailable (exact bay not verified)",
+    "fareNote": "Standard PMPML feeder tariff; verify fare at boarding",
+    "liveEtaStatus": "unavailable",
+    "dataType": "verified_static"
+  },
+  {
+    "id": "pmpml-54",
+    "routeNumber": "54",
+    "metroStation": "Wakad Chowk Metro Station",
+    "origin": "Wakad Chowk Metro Station",
+    "destination": "Pimple Gurav (via Pimple Saudagar / Kalewadi)",
+    "viaStops": [
+      "Wakad Chowk",
+      "Pimple Saudagar",
+      "Kalewadi Phata",
+      "Kalewadi",
+      "Pimple Gurav"
+    ],
+    "boardingPoint": "Unavailable (exact bay not verified)",
+    "fareNote": "Standard PMPML feeder tariff; verify fare at boarding",
+    "liveEtaStatus": "unavailable",
+    "dataType": "verified_static"
+  },
+  {
+    "id": "pmpml-55",
+    "routeNumber": "55",
+    "metroStation": "Wakad Chowk Metro Station",
+    "origin": "Wakad Chowk Metro Station",
+    "destination": "Mamurdi Gaon",
+    "viaStops": [
+      "Wakad Chowk",
+      "Bhumkar Chowk",
+      "Ravet",
+      "Kiwale",
+      "Mamurdi Gaon"
+    ],
+    "boardingPoint": "Unavailable (exact bay not verified)",
+    "fareNote": "Standard PMPML feeder tariff; verify fare at boarding",
+    "liveEtaStatus": "unavailable",
+    "dataType": "verified_static"
+  },
+  {
+    "id": "pmpml-56",
+    "routeNumber": "56",
+    "metroStation": "Wakad Chowk Metro Station",
+    "origin": "Wakad Chowk Metro Station",
+    "destination": "Akurdi Railway Station",
+    "viaStops": [
+      "Wakad Chowk",
+      "Dange Chowk",
+      "Bijli Nagar",
+      "Akurdi Chowk",
+      "Akurdi Railway Station"
+    ],
+    "boardingPoint": "Unavailable (exact bay not verified)",
+    "fareNote": "Standard PMPML feeder tariff; verify fare at boarding",
+    "liveEtaStatus": "unavailable",
+    "dataType": "verified_static"
+  }
+]

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="MetroSetu Pune">
+  <rect width="512" height="512" rx="108" fill="#6A1B9A" />
+  <rect x="64" y="72" width="384" height="24" rx="12" fill="#D81B60" />
+  <rect x="116" y="136" width="280" height="224" rx="52" fill="#FFFFFF" />
+  <rect x="152" y="176" width="208" height="92" rx="20" fill="#00838F" />
+  <circle cx="180" cy="310" r="22" fill="#6A1B9A" />
+  <circle cx="332" cy="310" r="22" fill="#6A1B9A" />
+  <path d="M164 384l-36 52M348 384l36 52" stroke="#FCE4EC" stroke-width="24" stroke-linecap="round" />
+</svg>

@@ -1,0 +1,379 @@
+{
+  "line": "pink",
+  "lineName": "Pune Metro Line 3 (Pink Line)",
+  "corridor": "Maan (Hinjawadi) - District Court (Civil Court)",
+  "isLiveTelemetry": false,
+  "disclaimer": "Static verified dataset for Pune Metro Line 3. Not live real-time telemetry.",
+  "lastVerifiedAt": "2026-12-05T00:00:00+05:30",
+  "source": "Pune Metro Line 3 (PMRDA / Puneri Metro) station list and Nov 2026 CMRS operational rollout updates",
+  "stations": [
+    {
+      "id": "pmr-01",
+      "code": "PMR-01",
+      "sequence": 1,
+      "names": {
+        "en": "Maan (Megapolis Circle)",
+        "mr": "माण (मेगापोलिस सर्कल)",
+        "hi": "माण (मेगापोलिस सर्कल)"
+      },
+      "status": "operational",
+      "isInterchange": false,
+      "interchangeLines": [],
+      "verifiedAlternativeNotes": null,
+      "lastVerifiedAt": "2026-12-05T00:00:00+05:30",
+      "source": "Pune Metro Line 3 Nov 2026 launch status"
+    },
+    {
+      "id": "pmr-02",
+      "code": "PMR-02",
+      "sequence": 2,
+      "names": {
+        "en": "Maan - MIDC Circle, Phase II",
+        "mr": "माण - एमआयडीसी सर्कल, टप्पा २",
+        "hi": "माण - एमआईडीसी सर्कल, फेज II"
+      },
+      "status": "operational",
+      "isInterchange": false,
+      "interchangeLines": [],
+      "verifiedAlternativeNotes": null,
+      "lastVerifiedAt": "2026-12-05T00:00:00+05:30",
+      "source": "Pune Metro Line 3 Nov 2026 launch status"
+    },
+    {
+      "id": "pmr-03",
+      "code": "PMR-03",
+      "sequence": 3,
+      "names": {
+        "en": "Maan Bus Depot",
+        "mr": "माण बस डेपो",
+        "hi": "माण बस डिपो"
+      },
+      "status": "operational",
+      "isInterchange": false,
+      "interchangeLines": [],
+      "verifiedAlternativeNotes": null,
+      "lastVerifiedAt": "2026-12-05T00:00:00+05:30",
+      "source": "Pune Metro Line 3 Nov 2026 launch status"
+    },
+    {
+      "id": "pmr-04",
+      "code": "PMR-04",
+      "sequence": 4,
+      "names": {
+        "en": "Hinjawadi Phase II - Circle II",
+        "mr": "हिंजवडी टप्पा २ - सर्कल २",
+        "hi": "हिंजवडी फेज II - सर्कल II"
+      },
+      "status": "operational",
+      "isInterchange": false,
+      "interchangeLines": [],
+      "verifiedAlternativeNotes": null,
+      "lastVerifiedAt": "2026-12-05T00:00:00+05:30",
+      "source": "Pune Metro Line 3 Nov 2026 launch status"
+    },
+    {
+      "id": "pmr-05",
+      "code": "PMR-05",
+      "sequence": 5,
+      "names": {
+        "en": "Hinjawadi Phase II - Circle I",
+        "mr": "हिंजवडी टप्पा २ - सर्कल १",
+        "hi": "हिंजवडी फेज II - सर्कल I"
+      },
+      "status": "operational",
+      "isInterchange": false,
+      "interchangeLines": [],
+      "verifiedAlternativeNotes": null,
+      "lastVerifiedAt": "2026-12-05T00:00:00+05:30",
+      "source": "Pune Metro Line 3 Nov 2026 launch status"
+    },
+    {
+      "id": "pmr-06",
+      "code": "PMR-06",
+      "sequence": 6,
+      "names": {
+        "en": "Padmabhushan Chowk",
+        "mr": "पद्मभूषण चौक",
+        "hi": "पद्मभूषण चौक"
+      },
+      "status": "operational",
+      "isInterchange": false,
+      "interchangeLines": [],
+      "verifiedAlternativeNotes": null,
+      "lastVerifiedAt": "2026-12-05T00:00:00+05:30",
+      "source": "Pune Metro Line 3 Nov 2026 launch status"
+    },
+    {
+      "id": "pmr-07",
+      "code": "PMR-07",
+      "sequence": 7,
+      "names": {
+        "en": "Shree Shiv Chhatrapati Shivaji Maharaj Chowk, Hinjawadi",
+        "mr": "श्री शिवछत्रपती शिवाजी महाराज चौक, हिंजवडी",
+        "hi": "श्री शिव छत्रपति शिवाजी महाराज चौक, हिंजवडी"
+      },
+      "status": "operational",
+      "isInterchange": false,
+      "interchangeLines": [],
+      "verifiedAlternativeNotes": null,
+      "lastVerifiedAt": "2026-12-05T00:00:00+05:30",
+      "source": "Pune Metro Line 3 Nov 2026 launch status"
+    },
+    {
+      "id": "pmr-08",
+      "code": "PMR-08",
+      "sequence": 8,
+      "names": {
+        "en": "Hinjawadi Phase I",
+        "mr": "हिंजवडी टप्पा १",
+        "hi": "हिंजवडी फेज I"
+      },
+      "status": "operational",
+      "isInterchange": false,
+      "interchangeLines": [],
+      "verifiedAlternativeNotes": null,
+      "lastVerifiedAt": "2026-12-05T00:00:00+05:30",
+      "source": "Pune Metro Line 3 Nov 2026 launch status"
+    },
+    {
+      "id": "pmr-09",
+      "code": "PMR-09",
+      "sequence": 9,
+      "names": {
+        "en": "Wakad Chowk",
+        "mr": "वाकड चौक",
+        "hi": "वाकड चौक"
+      },
+      "status": "operational",
+      "isInterchange": false,
+      "interchangeLines": [],
+      "verifiedAlternativeNotes": null,
+      "lastVerifiedAt": "2026-12-05T00:00:00+05:30",
+      "source": "Pune Metro Line 3 Nov 2026 launch status"
+    },
+    {
+      "id": "pmr-10",
+      "code": "PMR-10",
+      "sequence": 10,
+      "names": {
+        "en": "Shree Shiv Chhatrapati Sports Complex, Mahalunge",
+        "mr": "श्री शिवछत्रपती क्रीडा संकुल, म्हाळुंगे",
+        "hi": "श्री शिव छत्रपति स्पोर्ट्स कॉम्प्लेक्स, म्हालुंगे"
+      },
+      "status": "operational",
+      "isInterchange": false,
+      "interchangeLines": [],
+      "verifiedAlternativeNotes": null,
+      "lastVerifiedAt": "2026-12-05T00:00:00+05:30",
+      "source": "Pune Metro Line 3 Nov 2026 launch status"
+    },
+    {
+      "id": "pmr-11",
+      "code": "PMR-11",
+      "sequence": 11,
+      "names": {
+        "en": "MITCON Balewadi",
+        "mr": "मिटकॉन बालेवाडी",
+        "hi": "मिटकॉन बालेवाडी"
+      },
+      "status": "operational",
+      "isInterchange": false,
+      "interchangeLines": [],
+      "verifiedAlternativeNotes": null,
+      "lastVerifiedAt": "2026-12-05T00:00:00+05:30",
+      "source": "Pune Metro Line 3 Nov 2026 launch status"
+    },
+    {
+      "id": "pmr-12",
+      "code": "PMR-12",
+      "sequence": 12,
+      "names": {
+        "en": "R K Laxman Museum Balewadi",
+        "mr": "आर. के. लक्ष्मण संग्रहालय बालेवाडी",
+        "hi": "आर. के. लक्ष्मण संग्रहालय बालेवाडी"
+      },
+      "status": "operational",
+      "isInterchange": false,
+      "interchangeLines": [],
+      "verifiedAlternativeNotes": null,
+      "lastVerifiedAt": "2026-12-05T00:00:00+05:30",
+      "source": "Pune Metro Line 3 Nov 2026 launch status"
+    },
+    {
+      "id": "pmr-13",
+      "code": "PMR-13",
+      "sequence": 13,
+      "names": {
+        "en": "Balewadi High Street",
+        "mr": "बालेवाडी हाय स्ट्रीट",
+        "hi": "बालेवाडी हाई स्ट्रीट"
+      },
+      "status": "operational",
+      "isInterchange": false,
+      "interchangeLines": [],
+      "verifiedAlternativeNotes": null,
+      "lastVerifiedAt": "2026-12-05T00:00:00+05:30",
+      "source": "CMRS clearance & Nov 25, 2026 opening update"
+    },
+    {
+      "id": "pmr-14",
+      "code": "PMR-14",
+      "sequence": 14,
+      "names": {
+        "en": "Balewadi Phata",
+        "mr": "बालेवाडी फाटा",
+        "hi": "बालेवाडी फाटा"
+      },
+      "status": "operational",
+      "isInterchange": false,
+      "interchangeLines": [],
+      "verifiedAlternativeNotes": null,
+      "lastVerifiedAt": "2026-12-05T00:00:00+05:30",
+      "source": "CMRS clearance & Nov 25, 2026 opening update"
+    },
+    {
+      "id": "pmr-15",
+      "code": "PMR-15",
+      "sequence": 15,
+      "names": {
+        "en": "Baner Gaon",
+        "mr": "बाणेर गाव",
+        "hi": "बाणेर गांव"
+      },
+      "status": "skipped",
+      "isInterchange": false,
+      "interchangeLines": [],
+      "verifiedAlternativeNotes": "Trains currently skip this station. Nearest operational Pink Line stops are Balewadi Phata (PMR-14) and Aundh (PMR-17).",
+      "lastVerifiedAt": "2026-12-05T00:00:00+05:30",
+      "source": "CMRS clearance & Nov 25, 2026 operational update"
+    },
+    {
+      "id": "pmr-16",
+      "code": "PMR-16",
+      "sequence": 16,
+      "names": {
+        "en": "Baner Pashan Link Road",
+        "mr": "बाणेर पाषाण लिंक रोड",
+        "hi": "बाणेर पाषाण लिंक रोड"
+      },
+      "status": "skipped",
+      "isInterchange": false,
+      "interchangeLines": [],
+      "verifiedAlternativeNotes": "Trains currently skip this station. Nearest operational Pink Line stops are Balewadi Phata (PMR-14) and Aundh (PMR-17).",
+      "lastVerifiedAt": "2026-12-05T00:00:00+05:30",
+      "source": "CMRS clearance & Nov 25, 2026 operational update"
+    },
+    {
+      "id": "pmr-17",
+      "code": "PMR-17",
+      "sequence": 17,
+      "names": {
+        "en": "Aundh",
+        "mr": "औंध",
+        "hi": "औंध"
+      },
+      "status": "operational",
+      "isInterchange": false,
+      "interchangeLines": [],
+      "verifiedAlternativeNotes": null,
+      "lastVerifiedAt": "2026-12-05T00:00:00+05:30",
+      "source": "Pune Metro Line 3 Nov 2026 launch status"
+    },
+    {
+      "id": "pmr-18",
+      "code": "PMR-18",
+      "sequence": 18,
+      "names": {
+        "en": "Sakal Nagar",
+        "mr": "सकाळ नगर",
+        "hi": "सकाल नगर"
+      },
+      "status": "operational",
+      "isInterchange": false,
+      "interchangeLines": [],
+      "verifiedAlternativeNotes": null,
+      "lastVerifiedAt": "2026-12-05T00:00:00+05:30",
+      "source": "Pune Metro Line 3 Nov 2026 launch status"
+    },
+    {
+      "id": "pmr-19",
+      "code": "PMR-19",
+      "sequence": 19,
+      "names": {
+        "en": "Savitribai Phule Pune University",
+        "mr": "सावित्रीबाई फुले पुणे विद्यापीठ",
+        "hi": "सावित्रीबाई फुले पुणे विश्वविद्यालय"
+      },
+      "status": "operational",
+      "isInterchange": false,
+      "interchangeLines": [],
+      "verifiedAlternativeNotes": null,
+      "lastVerifiedAt": "2026-12-05T00:00:00+05:30",
+      "source": "Pune Metro Line 3 Nov 2026 launch status"
+    },
+    {
+      "id": "pmr-20",
+      "code": "PMR-20",
+      "sequence": 20,
+      "names": {
+        "en": "Bhosale Nagar",
+        "mr": "भोसले नगर",
+        "hi": "भोसले नगर"
+      },
+      "status": "skipped",
+      "isInterchange": false,
+      "interchangeLines": [],
+      "verifiedAlternativeNotes": "Trains currently skip this station. Adjacent operational Pink Line stops are Savitribai Phule Pune University (PMR-19) and Agriculture College (PMR-21).",
+      "lastVerifiedAt": "2026-12-05T00:00:00+05:30",
+      "source": "CMRS clearance & Nov 25, 2026 operational update"
+    },
+    {
+      "id": "pmr-21",
+      "code": "PMR-21",
+      "sequence": 21,
+      "names": {
+        "en": "Agriculture College",
+        "mr": "कृषी महाविद्यालय",
+        "hi": "कृषि महाविद्यालय"
+      },
+      "status": "operational",
+      "isInterchange": false,
+      "interchangeLines": [],
+      "verifiedAlternativeNotes": null,
+      "lastVerifiedAt": "2026-12-05T00:00:00+05:30",
+      "source": "Pune Metro Line 3 Nov 2026 launch status"
+    },
+    {
+      "id": "pmr-22",
+      "code": "PMR-22",
+      "sequence": 22,
+      "names": {
+        "en": "Shivaji Nagar",
+        "mr": "शिवाजीनगर",
+        "hi": "शिवाजीनगर"
+      },
+      "status": "skipped",
+      "isInterchange": false,
+      "interchangeLines": [],
+      "verifiedAlternativeNotes": "Pink Line trains currently skip this station. Adjacent operational Pink Line stops are Agriculture College (PMR-21) and District Court (PMR-23).",
+      "lastVerifiedAt": "2026-12-05T00:00:00+05:30",
+      "source": "CMRS clearance & Nov 25, 2026 operational update"
+    },
+    {
+      "id": "pmr-23",
+      "code": "PMR-23",
+      "sequence": 23,
+      "names": {
+        "en": "District Court, Pune (Civil Court)",
+        "mr": "जिल्हा न्यायालय, पुणे (सिव्हिल कोर्ट)",
+        "hi": "जिला न्यायालय, पुणे (सिविल कोर्ट)"
+      },
+      "status": "operational",
+      "isInterchange": true,
+      "interchangeLines": ["purple", "aqua"],
+      "verifiedAlternativeNotes": null,
+      "lastVerifiedAt": "2026-12-05T00:00:00+05:30",
+      "source": "Pune Metro Line 3 Nov 2026 launch status"
+    }
+  ]
+}

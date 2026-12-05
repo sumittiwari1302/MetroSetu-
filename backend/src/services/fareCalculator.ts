@@ -1,155 +1,263 @@
-import fs from 'node:fs';
-import path from 'node:path';
-import { z } from 'zod';
+export const MAX_TRIP_DISTANCE_KM = 200;
+export const MAX_QUOTED_FARE_INR = 10000;
+export const MAX_LUGGAGE_ITEMS = 20;
 
-export const TariffConfigSchema = z.object({
-  baseFareInr: z.number().positive(),
-  baseDistanceKm: z.number().positive(),
-  perKmRateInr: z.number().positive(),
-  nightSurchargeRate: z.number().min(0).max(1),
-  nightWindow: z.string().min(1),
-  luggageFeePerItemInr: z.number().min(0),
-  effectiveFrom: z.string().min(1),
-  source: z.string().min(1),
-  disclaimer: z.string().min(1),
-});
-
-export type TariffConfig = z.infer<typeof TariffConfigSchema>;
-
-export const FareCalculateInputSchema = z.object({
-  distanceKm: z
-    .number({ invalid_type_error: 'Distance must be a number' })
-    .positive('Distance must be greater than 0 km')
-    .max(200, 'Distance cannot exceed 200 km for a local auto trip'),
-  quotedFareInr: z
-    .number({ invalid_type_error: 'Quoted fare must be a number' })
-    .min(0, 'Quoted fare cannot be negative')
-    .max(50000, 'Quoted fare exceeds realistic local trip bounds')
-    .optional(),
-  isNight: z.boolean().optional().default(false),
-  luggageItems: z
-    .number({ invalid_type_error: 'Luggage items must be a number' })
-    .int('Luggage items must be a whole number')
-    .min(0, 'Luggage items cannot be negative')
-    .max(20, 'Luggage items cannot exceed 20')
-    .optional()
-    .default(0),
-});
-
-export type FareCalculateInput = z.input<typeof FareCalculateInputSchema>;
-
-export interface FareComparison {
-  quotedFareInr: number;
-  differenceInr: number;
-  overchargePercentage: number;
-  isOvercharged: boolean;
+export interface NightHoursWindow {
+  start: string;
+  end: string;
 }
 
-export interface AutoFareResult {
-  distanceKm: number;
-  baseFareInr: number;
-  additionalDistanceKm: number;
-  distanceFareInr: number;
-  nightSurchargeInr: number;
-  luggageFeeInr: number;
-  totalEstimatedFareInr: number;
-  comparison: FareComparison | null;
+export interface PuneRtaTariff {
   currency: 'INR';
-  isNight: boolean;
-  luggageItems: number;
-  tariff: {
-    effectiveFrom: string;
-    source: string;
-    nightWindow: string;
-  };
+  baseFareInr: number;
+  baseDistanceKm: number;
+  perKmRateInr: number;
+  nightSurchargePercent: number;
+  nightHours: NightHoursWindow;
+  luggageFeePerItemInr: number;
+  effectiveFrom: string;
+  source: string;
   disclaimer: string;
 }
 
-function roundToTwo(value: number): number {
-  return Math.round((value + Number.EPSILON) * 100) / 100;
+export interface AutoFareInput {
+  distanceKm: number;
+  quotedFareInr?: number;
+  isNightTariff?: boolean;
+  luggageCount?: number;
 }
 
-function resolveTariffJsonPath(): string {
-  const candidates = [
-    path.resolve(__dirname, '../../../shared/data/tariff.json'),
-    path.resolve(process.cwd(), '../shared/data/tariff.json'),
-    path.resolve(process.cwd(), 'shared/data/tariff.json'),
-  ];
+export interface AutoFareBreakdown {
+  baseFareInr: number;
+  baseDistanceKm: number;
+  additionalDistanceKm: number;
+  additionalDistanceFareInr: number;
+  nightSurchargeInr: number;
+  luggageFeeInr: number;
+  totalEstimatedFareInr: number;
+}
 
-  const found = candidates.find((candidate) => fs.existsSync(candidate));
-  if (!found) {
-    throw new Error('Tariff config (shared/data/tariff.json) not found');
+export type FareComparisonStatus = 'overcharged' | 'fair' | 'below_estimate';
+
+export interface AutoFareComparison {
+  quotedFareInr: number;
+  differenceInr: number;
+  overchargeAmountInr: number;
+  overchargePercentage: number;
+  isOvercharged: boolean;
+  status: FareComparisonStatus;
+}
+
+export interface AutoFareResult {
+  currency: 'INR';
+  input: {
+    distanceKm: number;
+    quotedFareInr: number | null;
+    isNightTariff: boolean;
+    luggageCount: number;
+  };
+  breakdown: AutoFareBreakdown;
+  comparison: AutoFareComparison | null;
+  tariff: {
+    effectiveFrom: string;
+    source: string;
+    nightHours: NightHoursWindow;
+    nightSurchargePercent: number;
+    perKmRateInr: number;
+    luggageFeePerItemInr: number;
+  };
+  isDeterministic: true;
+  disclaimer: string;
+}
+
+export class FareValidationError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = 'FareValidationError';
   }
-  return found;
 }
 
-let cachedTariff: TariffConfig | null = null;
+function roundTo(value: number, decimals: number): number {
+  const factor = 10 ** decimals;
+  const epsilon = value >= 0 ? Number.EPSILON : -Number.EPSILON;
+  return Math.round((value + epsilon) * factor) / factor;
+}
+
+function roundCurrency(value: number): number {
+  return roundTo(value, 2);
+}
+
+function assertFiniteNumber(value: unknown, fieldName: string): number {
+  if (typeof value !== 'number' || !Number.isFinite(value)) {
+    throw new FareValidationError(`${fieldName} must be a finite number`);
+  }
+  return value;
+}
+
+function validateInput(input: AutoFareInput): {
+  distanceKm: number;
+  quotedFareInr: number | undefined;
+  isNightTariff: boolean;
+  luggageCount: number;
+} {
+  if (!input || typeof input !== 'object') {
+    throw new FareValidationError('Fare calculation input must be an object');
+  }
+
+  const distanceKm = assertFiniteNumber(input.distanceKm, 'distanceKm');
+  if (distanceKm <= 0) {
+    throw new FareValidationError('distanceKm must be greater than 0 km');
+  }
+  if (distanceKm > MAX_TRIP_DISTANCE_KM) {
+    throw new FareValidationError(
+      `distanceKm cannot exceed ${MAX_TRIP_DISTANCE_KM} km for an auto-rickshaw trip`,
+    );
+  }
+
+  let quotedFareInr: number | undefined;
+  if (input.quotedFareInr !== undefined) {
+    quotedFareInr = assertFiniteNumber(input.quotedFareInr, 'quotedFareInr');
+    if (quotedFareInr <= 0) {
+      throw new FareValidationError('quotedFareInr must be greater than ₹0');
+    }
+    if (quotedFareInr > MAX_QUOTED_FARE_INR) {
+      throw new FareValidationError(
+        `quotedFareInr cannot exceed ₹${MAX_QUOTED_FARE_INR}`,
+      );
+    }
+  }
+
+  const isNightTariff = input.isNightTariff ?? false;
+  if (typeof isNightTariff !== 'boolean') {
+    throw new FareValidationError('isNightTariff must be a boolean');
+  }
+
+  const luggageCount = input.luggageCount ?? 0;
+  assertFiniteNumber(luggageCount, 'luggageCount');
+  if (!Number.isInteger(luggageCount) || luggageCount < 0) {
+    throw new FareValidationError('luggageCount must be a non-negative whole number');
+  }
+  if (luggageCount > MAX_LUGGAGE_ITEMS) {
+    throw new FareValidationError(
+      `luggageCount cannot exceed ${MAX_LUGGAGE_ITEMS} items`,
+    );
+  }
+
+  return {
+    distanceKm: roundTo(distanceKm, 4),
+    quotedFareInr: quotedFareInr !== undefined ? roundCurrency(quotedFareInr) : undefined,
+    isNightTariff,
+    luggageCount,
+  };
+}
+
+function validateTariff(tariff: PuneRtaTariff): void {
+  if (!tariff || typeof tariff !== 'object') {
+    throw new FareValidationError('Tariff configuration must be an object');
+  }
+
+  const baseFareInr = assertFiniteNumber(tariff.baseFareInr, 'tariff.baseFareInr');
+  const baseDistanceKm = assertFiniteNumber(tariff.baseDistanceKm, 'tariff.baseDistanceKm');
+  const perKmRateInr = assertFiniteNumber(tariff.perKmRateInr, 'tariff.perKmRateInr');
+  const nightSurchargePercent = assertFiniteNumber(
+    tariff.nightSurchargePercent,
+    'tariff.nightSurchargePercent',
+  );
+  const luggageFeePerItemInr = assertFiniteNumber(
+    tariff.luggageFeePerItemInr,
+    'tariff.luggageFeePerItemInr',
+  );
+
+  if (baseFareInr < 0 || perKmRateInr < 0 || nightSurchargePercent < 0 || luggageFeePerItemInr < 0) {
+    throw new FareValidationError('Tariff rates and surcharges cannot be negative');
+  }
+  if (baseDistanceKm <= 0) {
+    throw new FareValidationError('tariff.baseDistanceKm must be greater than 0');
+  }
+}
 
 /**
- * Loads and validates the configurable Pune RTA tariff parameters.
- */
-export function loadTariffConfig(): TariffConfig {
-  if (cachedTariff) {
-    return cachedTariff;
-  }
-  const raw = fs.readFileSync(resolveTariffJsonPath(), 'utf-8');
-  const parsed = JSON.parse(raw) as unknown;
-  cachedTariff = TariffConfigSchema.parse(parsed);
-  return cachedTariff;
-}
-
-/**
- * Pure, deterministic Pune auto-rickshaw fare calculator.
- * Reusable on both backend and offline PWA.
+ * Pure, 100% deterministic Pune RTA auto-rickshaw fare calculator.
+ * Reusable offline in the PWA without Node.js or external runtime dependencies.
  */
 export function calculateAutoFare(
-  rawInput: FareCalculateInput,
-  tariff: TariffConfig = loadTariffConfig(),
+  input: AutoFareInput,
+  tariff: PuneRtaTariff,
 ): AutoFareResult {
-  const input = FareCalculateInputSchema.parse(rawInput);
+  const normalizedInput = validateInput(input);
+  validateTariff(tariff);
 
-  const baseFareInr = roundToTwo(tariff.baseFareInr);
-  const additionalDistanceKm = roundToTwo(Math.max(0, input.distanceKm - tariff.baseDistanceKm));
-  const distanceFareInr = roundToTwo(additionalDistanceKm * tariff.perKmRateInr);
-  const meteredSubtotal = roundToTwo(baseFareInr + distanceFareInr);
-  const nightSurchargeInr = input.isNight
-    ? roundToTwo(meteredSubtotal * tariff.nightSurchargeRate)
+  const baseFareInr = roundCurrency(tariff.baseFareInr);
+  const additionalDistanceKm =
+    normalizedInput.distanceKm > tariff.baseDistanceKm
+      ? roundTo(normalizedInput.distanceKm - tariff.baseDistanceKm, 4)
+      : 0;
+  const additionalDistanceFareInr = roundCurrency(
+    additionalDistanceKm * tariff.perKmRateInr,
+  );
+
+  const meterFareInr = roundCurrency(baseFareInr + additionalDistanceFareInr);
+  const nightSurchargeInr = normalizedInput.isNightTariff
+    ? roundCurrency(meterFareInr * (tariff.nightSurchargePercent / 100))
     : 0;
-  const luggageFeeInr = roundToTwo(input.luggageItems * tariff.luggageFeePerItemInr);
-  const totalEstimatedFareInr = roundToTwo(meteredSubtotal + nightSurchargeInr + luggageFeeInr);
+  const luggageFeeInr = roundCurrency(
+    normalizedInput.luggageCount * tariff.luggageFeePerItemInr,
+  );
 
-  let comparison: FareComparison | null = null;
-  if (input.quotedFareInr !== undefined) {
-    const differenceInr = roundToTwo(input.quotedFareInr - totalEstimatedFareInr);
+  const totalEstimatedFareInr = roundCurrency(
+    baseFareInr + additionalDistanceFareInr + nightSurchargeInr + luggageFeeInr,
+  );
+
+  let comparison: AutoFareComparison | null = null;
+  if (normalizedInput.quotedFareInr !== undefined) {
+    const differenceInr = roundCurrency(
+      normalizedInput.quotedFareInr - totalEstimatedFareInr,
+    );
+    const overchargeAmountInr = differenceInr > 0 ? differenceInr : 0;
     const overchargePercentage =
-      totalEstimatedFareInr > 0
-        ? roundToTwo((differenceInr / totalEstimatedFareInr) * 100)
+      differenceInr > 0 && totalEstimatedFareInr > 0
+        ? roundCurrency((differenceInr / totalEstimatedFareInr) * 100)
         : 0;
+    const status: FareComparisonStatus =
+      differenceInr > 0 ? 'overcharged' : differenceInr === 0 ? 'fair' : 'below_estimate';
+
     comparison = {
-      quotedFareInr: roundToTwo(input.quotedFareInr),
+      quotedFareInr: normalizedInput.quotedFareInr,
       differenceInr,
+      overchargeAmountInr,
       overchargePercentage,
       isOvercharged: differenceInr > 0,
+      status,
     };
   }
 
   return {
-    distanceKm: roundToTwo(input.distanceKm),
-    baseFareInr,
-    additionalDistanceKm,
-    distanceFareInr,
-    nightSurchargeInr,
-    luggageFeeInr,
-    totalEstimatedFareInr,
+    currency: tariff.currency,
+    input: {
+      distanceKm: normalizedInput.distanceKm,
+      quotedFareInr: normalizedInput.quotedFareInr ?? null,
+      isNightTariff: normalizedInput.isNightTariff,
+      luggageCount: normalizedInput.luggageCount,
+    },
+    breakdown: {
+      baseFareInr,
+      baseDistanceKm: tariff.baseDistanceKm,
+      additionalDistanceKm,
+      additionalDistanceFareInr,
+      nightSurchargeInr,
+      luggageFeeInr,
+      totalEstimatedFareInr,
+    },
     comparison,
-    currency: 'INR',
-    isNight: input.isNight,
-    luggageItems: input.luggageItems,
     tariff: {
       effectiveFrom: tariff.effectiveFrom,
       source: tariff.source,
-      nightWindow: tariff.nightWindow,
+      nightHours: tariff.nightHours,
+      nightSurchargePercent: tariff.nightSurchargePercent,
+      perKmRateInr: tariff.perKmRateInr,
+      luggageFeePerItemInr: tariff.luggageFeePerItemInr,
     },
+    isDeterministic: true,
     disclaimer: tariff.disclaimer,
   };
 }
