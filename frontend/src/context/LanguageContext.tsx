@@ -40,11 +40,11 @@ const TRANSLATIONS = {
     'language.groupLabel': 'Language selector',
     'status.online': 'Online',
     'status.onlineAria': 'Network status: Online',
-    'status.offline': 'Offline',
-    'status.offlineAria': 'Network status: Offline — cached verified data mode',
-    'status.offlineBannerTitle': 'Offline Mode',
+    'status.offline': 'Offline Mode',
+    'status.offlineAria': 'Network status: Offline Mode — Using cached verified data',
+    'status.offlineBannerTitle': 'Offline Mode — Using cached verified data',
     'status.offlineBannerBody':
-      'Using cached verified transit information. Live AI assistant queries require a connection.',
+      'Stations, District Court guide, Shuttles, and Auto Fare use cached verified static data (not live tracking). Gemini AI and Snap + Speak are unavailable offline.',
     'dashboard.heading': 'Commuter Action Hub',
     'dashboard.subtitle':
       'Switch between Pink Line stations, District Court interchange, PMPML shuttles, auto fares, and AI help.',
@@ -81,11 +81,11 @@ const TRANSLATIONS = {
     'language.groupLabel': 'भाषा निवडा',
     'status.online': 'ऑनलाइन',
     'status.onlineAria': 'नेटवर्क स्थिती: ऑनलाइन',
-    'status.offline': 'ऑफलाइन',
-    'status.offlineAria': 'नेटवर्क स्थिती: ऑफलाइन — कॅश केलेला सत्यापित डेटा',
-    'status.offlineBannerTitle': 'ऑफलाइन मोड',
+    'status.offline': 'ऑफलाइन मोड',
+    'status.offlineAria': 'ऑफलाइन मोड — कॅश केलेला सत्यापित डेटा वापरत आहे',
+    'status.offlineBannerTitle': 'ऑफलाइन मोड — कॅश केलेला सत्यापित डेटा',
     'status.offlineBannerBody':
-      'कॅश केलेली सत्यापित प्रवास माहिती वापरली जात आहे. थेट AI मदतनीस प्रश्नांसाठी इंटरनेट आवश्यक आहे.',
+      'स्थानके, जिल्हा न्यायालय मार्गदर्शक, शटल आणि रिक्षा भाडे कॅश केलेल्या सत्यापित डेटावर सुरू आहेत. जेमिनी AI आणि Snap + Speak ऑफलाइन उपलब्ध नाहीत.',
     'dashboard.heading': 'प्रवासी कृती केंद्र',
     'dashboard.subtitle':
       'पिंक लाईन स्थानके, जिल्हा न्यायालय अदलाबदल, पीएमपीएमएल शटल, रिक्षा भाडे आणि AI मदतनीस निवडा.',
@@ -122,11 +122,11 @@ const TRANSLATIONS = {
     'language.groupLabel': 'भाषा चुनें',
     'status.online': 'ऑनलाइन',
     'status.onlineAria': 'नेटवर्क स्थिति: ऑनलाइन',
-    'status.offline': 'ऑफ़लाइन',
-    'status.offlineAria': 'नेटवर्क स्थिति: ऑफ़लाइन — कैश्ड सत्यापित डेटा मोड',
-    'status.offlineBannerTitle': 'ऑफ़लाइन मोड',
+    'status.offline': 'ऑफ़लाइन मोड',
+    'status.offlineAria': 'ऑफ़लाइन मोड — कैश्ड सत्यापित डेटा उपयोग में',
+    'status.offlineBannerTitle': 'ऑफ़लाइन मोड — कैश्ड सत्यापित डेटा',
     'status.offlineBannerBody':
-      'कैश्ड सत्यापित ट्रांज़िट जानकारी उपयोग की जा रही है। लाइव AI सहायक प्रश्नों के लिए इंटरनेट आवश्यक है।',
+      'स्टेशन, डिस्ट्रिक्ट कोर्ट गाइड, शटल और ऑटो किराया कैश्ड सत्यापित स्थिर डेटा पर चल रहे हैं। जेमिनी AI और Snap + Speak ऑफ़लाइन उपलब्ध नहीं हैं।',
     'dashboard.heading': 'यात्री एक्शन हब',
     'dashboard.subtitle':
       'पिंक लाइन स्टेशन, डिस्ट्रिक्ट कोर्ट इंटरचेंज, पीएमपीएमएल शटल, ऑटो किराया और AI सहायता के बीच स्विच करें।',

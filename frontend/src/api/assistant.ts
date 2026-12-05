@@ -1,4 +1,5 @@
 import type { CommuterIntent, GeminiIntentResponse, SupportedLanguage } from '@shared/types';
+import { isBrowserOffline } from './offlineData';
 
 const API_BASE_URL =
   import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000';
@@ -76,6 +77,14 @@ export async function queryAssistant({
   language,
   signal,
 }: QueryAssistantParams): Promise<AssistantQueryResponse> {
+  if (isBrowserOffline()) {
+    throw new AssistantApiError(
+      'Unavailable offline — Gemini AI assistant requires an internet connection.',
+      503,
+      { code: 'OFFLINE_UNAVAILABLE' },
+    );
+  }
+
   const response = await fetch(`${API_BASE_URL}/api/assistant/query`, {
     method: 'POST',
     headers: {

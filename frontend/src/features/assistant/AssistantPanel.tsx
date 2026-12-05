@@ -394,7 +394,11 @@ export function AssistantPanel({ onNavigate, onFeatureAction }: AssistantPanelPr
         </div>
       </Card>
 
-      <SnapSpeakPanel onApplyConfirmed={handleSnapSpeakConfirm} disabled={!isOnline} />
+      <SnapSpeakPanel
+        onApplyConfirmed={handleSnapSpeakConfirm}
+        disabled={!isOnline}
+        showOfflineBanner={false}
+      />
 
       <div aria-live="polite" className="space-y-3">
         {messages.length === 0 && !isLoading && !errorState ? (

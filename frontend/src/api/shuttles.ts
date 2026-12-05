@@ -1,3 +1,9 @@
+import {
+  getOfflineShuttles,
+  isBrowserOffline,
+  shouldUseOfflineFallback,
+} from './offlineData';
+
 export interface ShuttleRouteRecord {
   id: string;
   routeNumber: string;
@@ -33,13 +39,17 @@ const API_BASE_URL = (
 ).replace(/\/$/, '');
 
 /**
- * Fetches verified static PMPML feeder shuttle routes from the backend matcher API.
+ * Fetches verified static PMPML feeder shuttle routes with offline bundled data fallback.
  */
 export async function fetchShuttles({
   destination,
   station,
   signal,
 }: FetchShuttlesParams = {}): Promise<ShuttleMatchResponse> {
+  if (isBrowserOffline()) {
+    return getOfflineShuttles({ destination, station });
+  }
+
   const params = new URLSearchParams();
   const trimmedDest = destination?.trim();
   const trimmedStation = station?.trim();
@@ -54,10 +64,17 @@ export async function fetchShuttles({
   const queryString = params.toString();
   const url = `${API_BASE_URL}/api/shuttles${queryString ? `?${queryString}` : ''}`;
 
-  const response = await fetch(url, { signal });
-  if (!response.ok) {
-    throw new Error(`Failed to load shuttle routes (${response.status})`);
-  }
+  try {
+    const response = await fetch(url, { signal });
+    if (!response.ok) {
+      throw new Error(`Failed to load shuttle routes (${response.status})`);
+    }
 
-  return (await response.json()) as ShuttleMatchResponse;
+    return (await response.json()) as ShuttleMatchResponse;
+  } catch (error) {
+    if (shouldUseOfflineFallback(error)) {
+      return getOfflineShuttles({ destination, station });
+    }
+    throw error;
+  }
 }

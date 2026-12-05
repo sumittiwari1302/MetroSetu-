@@ -9,6 +9,7 @@ import {
   LoadingSkeleton,
 } from '@/components/ui';
 import { fetchShuttles, type ShuttleRouteRecord } from '@/api/shuttles';
+import { useOnlineStatus } from '@/components/layout/OnlineStatusBadge';
 import { ShuttleCard } from './ShuttleCard';
 
 export interface ShuttleDiscoveryProps {
@@ -26,6 +27,7 @@ const HUB_QUICK_FILTERS = [
  * and Auto Fare Shield fallback when no verified shuttle matches.
  */
 export function ShuttleDiscovery({ onFallbackToAutoFare }: ShuttleDiscoveryProps) {
+  const isOnline = useOnlineStatus();
   const [destination, setDestination] = useState('');
   const [selectedStation, setSelectedStation] = useState('');
   const [routes, setRoutes] = useState<ShuttleRouteRecord[]>([]);
@@ -83,10 +85,16 @@ export function ShuttleDiscovery({ onFallbackToAutoFare }: ShuttleDiscoveryProps
         </p>
       </div>
 
-      <AlertBanner tone="info" title="Verified Static Route Directory">
-        Live bus arrival countdowns are not available. Verify exact boarding bays and schedules at
-        the station feeder stop.
-      </AlertBanner>
+      {!isOnline ? (
+        <AlertBanner tone="warning" role="status" title="Offline Mode — Using cached verified data">
+          Showing cached static PMPML feeder routes. Live bus arrival countdowns are unavailable offline.
+        </AlertBanner>
+      ) : (
+        <AlertBanner tone="info" title="Verified Static Route Directory">
+          Live bus arrival countdowns are not available. Verify exact boarding bays and schedules at
+          the station feeder stop.
+        </AlertBanner>
+      )}
 
       <div className="flex flex-col gap-3 rounded-card border border-slate-200 bg-surface-card p-4 shadow-card">
         <div className="relative">

@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react';
 import { IndianRupee, Moon, Route } from 'lucide-react';
 import type { AutoFareResult, FareCalculateRequest } from '@shared/types';
 import { calculateAutoFare } from '@/api/fare';
+import { useOnlineStatus } from '@/components/layout/OnlineStatusBadge';
 import {
   AlertBanner,
   Button,
@@ -22,6 +23,7 @@ export interface AutoFareShieldProps {
 }
 
 export function AutoFareShield({ onDraftComplaint }: AutoFareShieldProps) {
+  const isOnline = useOnlineStatus();
   const [distanceInput, setDistanceInput] = useState<string>('');
   const [quotedFareInput, setQuotedFareInput] = useState<string>('');
   const [isNight, setIsNight] = useState<boolean>(false);
@@ -126,6 +128,12 @@ export function AutoFareShield({ onDraftComplaint }: AutoFareShieldProps) {
           Compare an auto-rickshaw driver&apos;s quote against deterministic Pune RTA tariff rules.
         </p>
       </div>
+
+      {!isOnline && (
+        <AlertBanner tone="warning" role="status" title="Offline Mode — Using cached verified data">
+          Calculating official auto-rickshaw fares locally using the cached Pune RTA tariff.
+        </AlertBanner>
+      )}
 
       <Card tone="default" padding="lg">
         <form onSubmit={handleSubmit} noValidate className="space-y-4">

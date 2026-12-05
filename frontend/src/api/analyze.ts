@@ -1,3 +1,5 @@
+import { isBrowserOffline } from './offlineData';
+
 export type AnalyzeTarget = 'auto_fare' | 'station_search' | 'complaint_draft';
 
 export interface ExtractedMultimodalFields {
@@ -30,6 +32,13 @@ const API_BASE_URL = (
 ).replace(/\/$/, '');
 
 async function postAnalyzeForm(formData: FormData, signal?: AbortSignal): Promise<AnalyzeResponse> {
+  if (isBrowserOffline()) {
+    throw new AnalyzeApiError(
+      'Unavailable offline — photo and voice analysis require an internet connection.',
+      503,
+    );
+  }
+
   const response = await fetch(`${API_BASE_URL}/api/analyze`, {
     method: 'POST',
     body: formData,
