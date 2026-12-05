@@ -2,6 +2,7 @@ import express, { type NextFunction, type Request, type Response } from 'express
 import cors from 'cors';
 import { analyzeRouter } from './routes/analyze';
 import { assistantRouter } from './routes/assistant';
+import { complaintsRouter } from './routes/complaints';
 import { fareRouter } from './routes/fare';
 import { healthRouter } from './routes/health';
 import { interchangeRouter } from './routes/interchange';
@@ -16,6 +17,7 @@ export function createApp() {
 
   app.use('/api', analyzeRouter);
   app.use('/api', assistantRouter);
+  app.use('/api', complaintsRouter);
   app.use('/api', fareRouter);
   app.use('/api', healthRouter);
   app.use('/api', interchangeRouter);

@@ -241,6 +241,32 @@ export type ComplaintCategory =
   | 'safety'
   | 'other';
 
+export type ComplaintLanguage = 'en' | 'mr';
+
+export type ComplaintDraftCategory = 'auto_fare' | 'shuttle_service';
+
+export interface ComplaintDraftRequest {
+  category: ComplaintDraftCategory;
+  language: ComplaintLanguage;
+  quotedFareInr?: number;
+  estimatedFareInr?: number;
+  distanceKm?: number;
+  vehiclePlate?: string;
+  routeNumber?: string;
+  incidentLocation?: string;
+  incidentTimestamp?: string;
+  notes?: string;
+}
+
+export interface ComplaintDraftResponse {
+  authority: string;
+  language: ComplaintLanguage;
+  subject: string;
+  body: string;
+  fullText: string;
+  generatedAt: string;
+}
+
 export interface ComplaintDraft {
   id?: string;
   category: ComplaintCategory;
