@@ -7,6 +7,7 @@ import {
   type AssistantExtractedParams,
   type AssistantTargetFeature,
 } from '@/api/assistant';
+import { enqueue, isNetworkFailure } from '@/lib/offlineQueue';
 import { useOnlineStatus, type NavTabId } from '@/components/layout';
 import {
   AlertBanner,
@@ -178,7 +179,35 @@ export function AssistantPanel({ onNavigate, onFeatureAction }: AssistantPanelPr
   const submitQuery = useCallback(
     async (rawQuery: string, queryLanguage: SupportedLanguage = language, appendUser = true) => {
       const trimmed = rawQuery.trim();
-      if (!trimmed || !isOnline) {
+      if (!trimmed) {
+        return;
+      }
+
+      if (!isOnline) {
+        await enqueue(
+          'assistant_query',
+          { query: trimmed, language: queryLanguage },
+          trimmed
+        );
+        if (appendUser) {
+          messageCounterRef.current += 1;
+          setMessages((prev) => [
+            ...prev,
+            {
+              id: `msg-user-${messageCounterRef.current}`,
+              role: 'user',
+              text: trimmed,
+              language: queryLanguage,
+            },
+            {
+              id: `msg-queued-${messageCounterRef.current}`,
+              role: 'assistant',
+              text: 'Saved for when online. Your query will be retried once reconnected.',
+              language: queryLanguage,
+            },
+          ]);
+          setQueryText('');
+        }
         return;
       }
 
@@ -245,6 +274,21 @@ export function AssistantPanel({ onNavigate, onFeatureAction }: AssistantPanelPr
           setErrorState({
             title: error.isRateLimited ? copy.rateLimitTitle : copy.errorTitle,
             message: error.message,
+            lastQuery: trimmed,
+          });
+          return;
+        }
+
+        if (isNetworkFailure(error)) {
+          await enqueue(
+            'assistant_query',
+            { query: trimmed, language: queryLanguage },
+            trimmed
+          );
+          setErrorState({
+            title: 'Saved for when online',
+            message:
+              'Network unavailable. Your query was saved in the offline queue for retry.',
             lastQuery: trimmed,
           });
           return;

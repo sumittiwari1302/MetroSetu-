@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import { AlertBanner } from '@/components/ui';
 import { LANGUAGE_OPTIONS, useLanguage } from '@/context/LanguageContext';
+import { OfflineQueueBanner } from './OfflineQueueBanner';
 import { OnlineStatusBadge, useOnlineStatus } from './OnlineStatusBadge';
 
 export { OnlineStatusBadge, useOnlineStatus };
@@ -201,6 +202,7 @@ export function AppShell({
             {t('status.offlineBannerBody')}
           </AlertBanner>
         ) : null}
+        <OfflineQueueBanner className="mb-4" />
         {children}
       </main>
     </div>
