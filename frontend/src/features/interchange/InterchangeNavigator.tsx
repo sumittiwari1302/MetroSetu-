@@ -5,6 +5,7 @@ import type {
   TargetInterchangeLine,
 } from '@shared/types';
 import { fetchDistrictCourtInterchange } from '@/api/interchange';
+import { useOnlineStatus } from '@/components/layout/OnlineStatusBadge';
 import {
   AlertBanner,
   Badge,
@@ -37,6 +38,7 @@ const LINE_OPTIONS: ReadonlyArray<{
 ];
 
 export function InterchangeNavigator() {
+  const isOnline = useOnlineStatus();
   const { language } = useLanguage();
   const [targetLine, setTargetLine] = useState<TargetInterchangeLine>('purple');
   const [dataset, setDataset] = useState<DistrictCourtInterchangeResponse | null>(null);
@@ -122,6 +124,12 @@ export function InterchangeNavigator() {
       </div>
 
       {/* Target Line Selector */}
+      {!isOnline && (
+        <AlertBanner tone="warning" role="status" title="Offline Mode — Using cached verified data">
+          Showing cached static District Court transfer instructions (not live station telemetry).
+        </AlertBanner>
+      )}
+
       <div
         role="group"
         aria-label="Select destination metro line"

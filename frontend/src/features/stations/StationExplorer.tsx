@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Search } from 'lucide-react';
 import type { PinkLineStation, StationsDatasetResponse } from '@shared/types';
 import { fetchStations } from '@/api/stations';
+import { useOnlineStatus } from '@/components/layout/OnlineStatusBadge';
 import {
   AlertBanner,
   Badge,
@@ -37,6 +38,7 @@ function formatVerifiedTimestamp(value: string): string {
 }
 
 export function StationExplorer() {
+  const isOnline = useOnlineStatus();
   const [dataset, setDataset] = useState<StationsDatasetResponse | null>(null);
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [selectedStation, setSelectedStation] = useState<PinkLineStation | null>(null);
@@ -101,6 +103,12 @@ export function StationExplorer() {
           </div>
         )}
       </div>
+
+      {!isOnline && (
+        <AlertBanner tone="warning" role="status" title="Offline Mode — Using cached verified data">
+          Showing cached static Pink Line station status (not live train tracking).
+        </AlertBanner>
+      )}
 
       <Input
         id="station-search"
